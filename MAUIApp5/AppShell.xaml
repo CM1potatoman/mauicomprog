@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:pages="clr-namespace:MAUIApp5.Pages"
+       x:Class="MAUIApp5.AppShell"
+       Title="Favorite Games"
+       FlyoutBehavior="Flyout"
+       FlyoutBackgroundColor="#252525"
+       Shell.BackgroundColor="#252525"
+       Shell.ForegroundColor="#FAF1E3"
+       Shell.TitleColor="#FAF1E3"
+       Shell.UnselectedColor="#B2ACA2">
+
+    <FlyoutItem Title="Roblox">
+        <ShellContent Title="Roblox"
+                      Route="RobloxPage"
+                      ContentTemplate="{DataTemplate pages:RobloxPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Minecraft">
+        <ShellContent Title="Minecraft"
+                      Route="MinecraftPage"
+                      ContentTemplate="{DataTemplate pages:MinecraftPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Terraria">
+        <ShellContent Title="Terraria"
+                      Route="TerrariaPage"
+                      ContentTemplate="{DataTemplate pages:TerrariaPage}" />
+    </FlyoutItem>
+</Shell>

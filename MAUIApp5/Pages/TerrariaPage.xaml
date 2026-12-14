@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MAUIApp5.Pages.TerrariaPage"
+             Title="Terraria"
+             BackgroundColor="#211A2B">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+            <Label Text="MY TOP 3 GAMES" FontSize="13" TextColor="#DAB8E5" FontAttributes="Bold" />
+            <Label Text="03 / Terraria" FontSize="34" FontAttributes="Bold" TextColor="#FFF5E8" />
+            <Border BackgroundColor="#392A4F" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="12">
+                <Image Source="terrariaart.svg" HeightRequest="200" Aspect="AspectFit" />
+            </Border>
+            <Label Text="Dig, fight, and discover." FontSize="22" FontAttributes="Bold" TextColor="#FFF5E8" />
+            <Label Text="Terraria is a 2D adventure game where you mine resources, build bases, explore caves, and battle monsters and bosses." FontSize="16" LineHeight="1.5" TextColor="#E2D6E9" />
+            <Border Stroke="#635178" BackgroundColor="#382B4B" StrokeShape="RoundRectangle 14" Padding="16">
+                <Label Text="This is the last page. The ☰ menu lets you return to Roblox or Minecraft." TextColor="#F0CEED" FontSize="14" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
