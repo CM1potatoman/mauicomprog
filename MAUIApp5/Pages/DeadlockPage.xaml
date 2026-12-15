@@ -2,14 +2,9 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MAUIApp5.Pages.DeadlockPage"
-             Title="Deadlock"
-             BackgroundColor="White">
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="12">
-            <Label Text="Deadlock" FontSize="26" FontAttributes="Bold" TextColor="Black" />
-            <Image Source="deadlock.jpg" HeightRequest="210" Aspect="AspectFit" />
-            <Label Text="Deadlock is a team-based action game by Valve. Players choose different heroes and work together to complete objectives and win matches." FontSize="16" TextColor="Black" />
-            <Label Text="Open the menu (☰) to see the other games." FontSize="14" TextColor="#555555" />
-        </VerticalStackLayout>
-    </ScrollView>
+             Title="Deadlock" BackgroundColor="White">
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Deadlock" FontSize="28" FontAttributes="Bold" TextColor="Black" />
+        <Image Source="deadlock.jpg" HeightRequest="230" Aspect="AspectFit" />
+    </VerticalStackLayout>
 </ContentPage>
