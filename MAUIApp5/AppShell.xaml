@@ -3,40 +3,22 @@
        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
        xmlns:pages="clr-namespace:MAUIApp5.Pages"
        x:Class="MAUIApp5.AppShell"
-       Title="Favorite Games"
        FlyoutBehavior="Flyout"
-       FlyoutBackgroundColor="#20262C"
-       Shell.BackgroundColor="#FFFFFF"
-       Shell.ForegroundColor="#222222"
-       Shell.TitleColor="#222222"
-       Shell.UnselectedColor="#555555">
-
-    <Shell.FlyoutHeader>
-        <Grid BackgroundColor="#20262C" HeightRequest="90" Padding="20">
-            <Label Text="Favorite Games" FontSize="22" TextColor="White"
-                   FontAttributes="Bold" VerticalOptions="End" />
-        </Grid>
-    </Shell.FlyoutHeader>
+       FlyoutBackgroundColor="White">
 
     <Shell.ItemTemplate>
         <DataTemplate>
-            <Grid BackgroundColor="#20262C" Padding="20,12" HeightRequest="56">
-                <Label Text="{Binding Title}" FontSize="19" TextColor="White"
-                       VerticalTextAlignment="Center" />
-            </Grid>
+            <Label Text="{Binding Title}" TextColor="Black" FontSize="18" Padding="20,15" />
         </DataTemplate>
     </Shell.ItemTemplate>
 
     <FlyoutItem Title="Rust">
-        <ShellContent Title="Rust" Route="RustPage"
-                      ContentTemplate="{DataTemplate pages:RustPage}" />
+        <ShellContent Title="Rust" ContentTemplate="{DataTemplate pages:RustPage}" />
     </FlyoutItem>
     <FlyoutItem Title="Deadlock">
-        <ShellContent Title="Deadlock" Route="DeadlockPage"
-                      ContentTemplate="{DataTemplate pages:DeadlockPage}" />
+        <ShellContent Title="Deadlock" ContentTemplate="{DataTemplate pages:DeadlockPage}" />
     </FlyoutItem>
     <FlyoutItem Title="TDX">
-        <ShellContent Title="Tower Defense X" Route="TDXPage"
-                      ContentTemplate="{DataTemplate pages:TDXPage}" />
+        <ShellContent Title="TDX" ContentTemplate="{DataTemplate pages:TDXPage}" />
     </FlyoutItem>
 </Shell>
