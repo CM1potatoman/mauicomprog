@@ -1,8 +1,8 @@
 namespace MAUIApp5.Pages;
 
-public partial class RobloxPage : ContentPage
+public partial class TDXPage : ContentPage
 {
-    public RobloxPage()
+    public TDXPage()
     {
         InitializeComponent();
     }

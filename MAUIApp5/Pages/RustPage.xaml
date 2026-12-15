@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MAUIApp5.Pages.RustPage"
+             Title="Rust"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Rust" FontSize="26" FontAttributes="Bold" TextColor="Black" />
+            <Image Source="rust.jpg" HeightRequest="210" Aspect="AspectFit" />
+            <Label Text="Rust is a multiplayer survival game. Players gather resources, craft items, and build bases to survive." FontSize="16" TextColor="Black" />
+            <Label Text="Open the menu (☰) to see the other games." FontSize="14" TextColor="#555555" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

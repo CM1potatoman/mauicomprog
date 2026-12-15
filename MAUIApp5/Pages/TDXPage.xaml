@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MAUIApp5.Pages.TDXPage"
+             Title="Tower Defense X"
+             BackgroundColor="White">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Tower Defense X (TDX)" FontSize="26" FontAttributes="Bold" TextColor="Black" />
+            <Image Source="tdx.jpg" HeightRequest="210" Aspect="AspectFit" />
+            <Label Text="Tower Defense X is a Roblox tower defense game. Players place and upgrade towers to defend their base against waves of enemies." FontSize="16" TextColor="Black" />
+            <Label Text="Open the menu (☰) to see the other games." FontSize="14" TextColor="#555555" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
