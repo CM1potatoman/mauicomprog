@@ -9,17 +9,17 @@ public partial class MainPage : ContentPage
         InitializeComponent();
     }
 
-    private void OnNewButtonClicked(object sender, EventArgs e)
+    private async void OnNewButtonClicked(object sender, EventArgs e)
     {
         statusMessage.Text = "";
-        App.StudentRepo.AddNewStudent(newStudent.Text);
+        await App.StudentRepo.AddNewStudent(newStudent.Text);
         statusMessage.Text = App.StudentRepo.StatusMessage;
     }
 
-    private void OnGetButtonClicked(object sender, EventArgs e)
+    private async void OnGetButtonClicked(object sender, EventArgs e)
     {
         statusMessage.Text = "";
-        List<Student> section = App.StudentRepo.GetSection();
+        List<Student> section = await App.StudentRepo.GetSection();
         sectionList.ItemsSource = section;
     }
 }
