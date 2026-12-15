@@ -1,4 +1,4 @@
-namespace MAUIApp5;
+namespace MauiApp5;
 
 public partial class App : Application
 {

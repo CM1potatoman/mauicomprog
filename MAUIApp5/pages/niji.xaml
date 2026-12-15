@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp5.pages.NewPage3"
+             Title="Nijigasaki">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text="Nijigasaki" FontSize="32" FontAttributes="Bold" HorizontalOptions="Center"/>
+            <Image Source="https://img.anmosugoi.com/file/media-sugoi/2021/10/Love-Live-Nijigasaki-High-School-Idol-Club-2-temp.jpg" HeightRequest="300" Aspect="AspectFit"/>
+            <Label Text="Nijigasaki consists of 12 school idols alongside Yu Takasaki, who supports them and composes music." FontSize="18" HorizontalTextAlignment="Center"/>
+            <Image Source="https://images.squarespace-cdn.com/content/v1/60167355d5e6a55235d6abe6/efcb2d20-05f8-405f-8cf4-ef04855c83e5/bbc0d349ddc094408aafff5c05a652451633301502_main.png" HeightRequest="300" Aspect="AspectFit"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,24 +1,21 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-       xmlns:pages="clr-namespace:MAUIApp5.Pages"
-       x:Class="MAUIApp5.AppShell"
-       FlyoutBehavior="Flyout"
-       FlyoutBackgroundColor="White">
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiApp5.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiApp5.pages"
+    Shell.FlyoutBehavior="Flyout"
+    Title="MauiApp5">
 
-    <Shell.ItemTemplate>
-        <DataTemplate>
-            <Label Text="{Binding Title}" TextColor="Black" FontSize="18" Padding="20,15" />
-        </DataTemplate>
-    </Shell.ItemTemplate>
+    <FlyoutItem Title="Aqours">
+        <ShellContent Title="Aqours" ContentTemplate="{DataTemplate local:NewPage1}" />
+    </FlyoutItem>
 
-    <FlyoutItem Title="Rust">
-        <ShellContent Title="Rust" ContentTemplate="{DataTemplate pages:RustPage}" />
+    <FlyoutItem Title="Muse">
+        <ShellContent Title="Muse" ContentTemplate="{DataTemplate local:NewPage2}" />
     </FlyoutItem>
-    <FlyoutItem Title="Deadlock">
-        <ShellContent Title="Deadlock" ContentTemplate="{DataTemplate pages:DeadlockPage}" />
-    </FlyoutItem>
-    <FlyoutItem Title="TDX">
-        <ShellContent Title="TDX" ContentTemplate="{DataTemplate pages:TDXPage}" />
+
+    <FlyoutItem Title="Nijigasaki">
+        <ShellContent Title="Nijigasaki" ContentTemplate="{DataTemplate local:NewPage3}" />
     </FlyoutItem>
 </Shell>

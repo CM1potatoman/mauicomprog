@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp5.pages.NewPage1"
+             Title="Aqours">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text="Aqours" FontSize="32" FontAttributes="Bold" HorizontalOptions="Center"/>
+            <Image Source="https://spice.eplus.jp/images/QsapCKKOI4fsjGl9iTnfiv1MqjEPXF3Wdy0TEznuzM6N0DmHcCzzel1EaWLmk625/" HeightRequest="300" Aspect="AspectFit"/>
+            <Label Text="Aqours is a nine-member school idol group from Love Live! Sunshine!!" FontSize="18" HorizontalTextAlignment="Center"/>
+            <Image Source="https://www.crank-in.net/img/db/1166950_1200.jpg" HeightRequest="300" Aspect="AspectFit"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
