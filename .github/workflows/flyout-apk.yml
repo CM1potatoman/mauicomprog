@@ -27,13 +27,38 @@ jobs:
           dotnet --version
       - name: Install MAUI Android
         run: dotnet workload install maui-android
-      - name: Download game cover images
+      - name: Download official game cover images
         run: |
           set -e
           cd MAUIApp5/Resources/Images
-          curl -fLsS --retry 3 "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg" -o rust.jpg
-          curl -fLsS --retry 3 "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1422450/header.jpg" -o deadlock.jpg || curl -fLsS --retry 3 "https://staticg.sportskeeda.com/editor/2024/12/88844-17349161846962-1920.jpg" -o deadlock.jpg
-          curl -fLsS --retry 3 "https://allthings.how/content/images/2025/11/roblox-9503261072-noFilter.jpg" -o tdx.jpg
+          download_image() {
+            local name="$1"
+            shift
+            for url in "$@"; do
+              echo "Trying image for $name"
+              if curl -fL -sS --retry 1 --max-time 20 "$url" -o "$name"; then
+                if file -b --mime-type "$name" | grep -Eq 'image/jpeg|image/png'; then
+                  echo "Downloaded $name"
+                  return 0
+                fi
+              fi
+            done
+            echo "No working image found for $name"
+            return 1
+          }
+          download_image rust.jpg             "https://cdn.akamai.steamstatic.com/steam/apps/252490/header.jpg"             "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/header.jpg"             "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg"
+          download_image deadlock.jpg             "https://cdn.akamai.steamstatic.com/steam/apps/1422450/header.jpg"             "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1422450/header.jpg"             "https://staticg.sportskeeda.com/editor/2024/12/88844-17349161846962-1920.jpg"
+          if ! download_image tdx.jpg             "https://allthings.how/content/images/2025/11/roblox-9503261072-noFilter.jpg"; then
+            echo "Trying Roblox official game thumbnail API"
+            curl -fLsS --retry 2 "https://thumbnails.roblox.com/v1/games/icons?universeIds=3541611379&size=512x512&format=Png&isCircular=false" -o /tmp/tdx_image.json
+            python3 - <<'PY'
+          import json, subprocess
+          d = json.load(open("/tmp/tdx_image.json"))
+          url = d["data"][0]["imageUrl"]
+          assert url and url.startswith("https://")
+          subprocess.run(["curl", "-fLsS", "--retry", "2", url, "-o", "tdx.jpg"], check=True)
+          PY
+          fi
           file rust.jpg deadlock.jpg tdx.jpg
       - name: Build Android APK
         run: dotnet build MAUIApp5/MAUIApp5.csproj -f net9.0-android -c Debug -p:AndroidPackageFormat=apk -p:EmbedAssembliesIntoApk=true
