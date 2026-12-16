@@ -1,16 +1,10 @@
-name: Build MAUIApp7 SQLite APK
-
+name: Build Lab 07 SQLite APK
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
-    paths:
-      - 'MAUIApp7/**'
-      - '.github/workflows/sqlite-lab-apk.yml'
-
+    branches: [lab07-sqlite]
+  workflow_dispatch:
 jobs:
-  android:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,17 +15,19 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '9.0.200'
-      - name: Pin .NET 9
-        run: |
-          dotnet new globaljson --sdk-version 9.0.200 --roll-forward latestPatch
-          dotnet --version
+      - name: Select SDK
+        run: dotnet new globaljson --sdk-version 9.0.200 --roll-forward latestPatch
       - name: Install MAUI Android
         run: dotnet workload install maui-android
       - name: Build APK
         run: dotnet build MAUIApp7/MAUIApp7.csproj -f net9.0-android -c Debug -p:AndroidPackageFormat=apk -p:EmbedAssembliesIntoApk=true
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - name: Stage signed APK
+        run: |
+          mkdir -p dist
+          find MAUIApp7/bin/Debug/net9.0-android -name '*-Signed.apk' -print -quit | xargs -r -I '{}' cp '{}' dist/MAUIApp7.apk
+          test -s dist/MAUIApp7.apk
+      - uses: actions/upload-artifact@v4
         with:
-          name: MAUIApp7-SQLite-APK
-          path: MAUIApp7/bin/Debug/net9.0-android/**/*-Signed.apk
+          name: MAUIApp7-Lab07-APK
+          path: dist/MAUIApp7.apk
           if-no-files-found: error

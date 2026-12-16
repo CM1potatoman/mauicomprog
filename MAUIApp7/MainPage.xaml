@@ -1,31 +1,27 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="MAUIApp7.MainPage">
-    <Grid Padding="5"
-          RowSpacing="5"
-          ColumnSpacing="5"
-          RowDefinitions="Auto,Auto,Auto,Auto,*">
-        <Entry x:Name="newStudent"
-               Grid.Row="0"
-               Placeholder="Enter name" />
-        <Button Grid.Row="1"
-                Text="Add Student"
-                Clicked="OnNewButtonClicked" />
-        <Label x:Name="statusMessage"
-               Grid.Row="2" />
-        <Button Grid.Row="3"
-                Text="Get Section List"
-                Clicked="OnGetButtonClicked" />
-        <CollectionView x:Name="sectionList" Grid.Row="4">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Grid ColumnDefinitions="*,2*">
-                        <Label Text="{Binding Id}" />
-                        <Label Grid.Column="1" Text="{Binding Name}" />
-                    </Grid>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+             x:Class="MAUIApp7.MainPage" Title="Home" BackgroundColor="#FFF8FA">
+    <Grid RowDefinitions="Auto,*" Padding="16,30,16,12" RowSpacing="12">
+        <VerticalStackLayout Spacing="3">
+            <Label Text="Home" FontSize="28" FontAttributes="Bold" TextColor="#35242D"/>
+            <Label Text="School Idol Club • Nijigasaki" FontSize="14" TextColor="#AD3660"/>
+        </VerticalStackLayout>
+        <Grid Grid.Row="1" Padding="5" RowSpacing="5" ColumnSpacing="5" RowDefinitions="Auto, Auto, Auto, Auto, *">
+            <Entry x:Name="newStudent" Placeholder="Enter name" TextColor="#35242D" PlaceholderColor="#78606B" BackgroundColor="#FFFFFF" Grid.Row="0" MaxLength="250"/>
+            <Button Text="Add Student" Clicked="OnNewButtonClicked" Grid.Row="1" BackgroundColor="#AD3660" TextColor="White"/>
+            <Label x:Name="statusMessage" Grid.Row="2" TextColor="#35242D" FontSize="14"/>
+            <Button Text="Get Section List" Clicked="OnGetButtonClicked" Grid.Row="3" BackgroundColor="#F4D2DF" TextColor="#35242D"/>
+            <CollectionView x:Name="sectionList" Grid.Row="4">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,2*" Padding="6,8">
+                            <Label Text="{Binding Id}" TextColor="#35242D"/>
+                            <Label Grid.Column="1" Text="{Binding Name}" TextColor="#35242D"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
     </Grid>
 </ContentPage>

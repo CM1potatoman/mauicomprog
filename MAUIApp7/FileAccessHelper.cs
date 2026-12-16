@@ -1,5 +1,4 @@
 namespace MAUIApp7;
-
 public class FileAccessHelper
 {
     public static string GetLocalFilePath(string filename)

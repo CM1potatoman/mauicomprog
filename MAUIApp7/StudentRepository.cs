@@ -1,59 +1,49 @@
 using SQLite;
 using MAUIApp7.Models;
-
 namespace MAUIApp7;
-
 public class StudentRepository
 {
-    string _dbPath;
+    private readonly string _dbPath;
     public string StatusMessage { get; set; } = "";
-    private SQLiteAsyncConnection? conn;
-
-    private async Task Init()
+    private SQLiteConnection? conn;
+    private void Init()
     {
-        if (conn != null)
-            return;
-
-        conn = new SQLiteAsyncConnection(_dbPath);
-        await conn.CreateTableAsync<Student>();
+        if (conn != null) return;
+        conn = new SQLiteConnection(_dbPath);
+        conn.CreateTable<Student>();
     }
-
     public StudentRepository(string dbPath)
     {
         _dbPath = dbPath;
     }
-
-    public async Task AddNewStudent(string name)
+    public void AddNewStudent(string? name)
     {
-        int result = 0;
         try
         {
-            await Init();
-
-            if (string.IsNullOrEmpty(name))
+            Init();
+            if (string.IsNullOrWhiteSpace(name))
                 throw new Exception("Valid name required");
-
-            result = await conn!.InsertAsync(new Student { Name = name });
-            StatusMessage = string.Format("Record added (Name: {1})", result, name);
+            conn!.Insert(new Student { Name = name.Trim() });
+            StatusMessage = $"Record added (Name: {name.Trim()})";
         }
         catch (Exception ex)
         {
-            StatusMessage = string.Format("Failed to add {0}. Error: {1}", name, ex.Message);
+            StatusMessage = $"Failed to add {name}. Error: {ex.Message}";
         }
     }
-
-    public async Task<List<Student>> GetSection()
+    public List<Student> GetSection()
     {
         try
         {
-            await Init();
-            return await conn!.Table<Student>().ToListAsync();
+            Init();
+            var section = conn!.Table<Student>().OrderBy(s => s.Id).ToList();
+            StatusMessage = "";
+            return section;
         }
         catch (Exception ex)
         {
-            StatusMessage = string.Format("Failed to retrieve data. {0}", ex.Message);
+            StatusMessage = $"Failed to retrieve data. {ex.Message}";
+            return new List<Student>();
         }
-
-        return new List<Student>();
     }
 }

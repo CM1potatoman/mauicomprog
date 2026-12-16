@@ -1,0 +1,2 @@
+# MAUIApp7 - 07 Laboratory Exercise 1
+SQLite local student storage. Enter names such as Yu Takasaki, Ayumu Uehara, Honoka Kosaka or Chika Takami to test the app. Tap Add Student and Get Section List. Records remain after reopening the app. Android build uses .NET 9, matching the existing repository's CI setup rather than the handout's .NET 8. The database starts empty.
