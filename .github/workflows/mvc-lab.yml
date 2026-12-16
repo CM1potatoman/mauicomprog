@@ -1,0 +1,23 @@
+name: Build ASP.NET MVC Activity
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '09_ASP_NET_MVC/**'
+      - '.github/workflows/mvc-lab.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.200'
+      - name: Build MVC site
+        run: |
+          dotnet new globaljson --sdk-version 9.0.200 --roll-forward latestPatch
+          dotnet build 09_ASP_NET_MVC/MyMVCMovieApp/MyMVCMovieApp.csproj -c Release
