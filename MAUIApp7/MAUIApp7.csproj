@@ -7,8 +7,8 @@
     <SingleProject>true</SingleProject>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <ApplicationTitle>MAUIApp7</ApplicationTitle>
-    <ApplicationId>com.companyname.mauiapp7lab</ApplicationId>
+    <ApplicationTitle>MAUIApp7 Async</ApplicationTitle>
+    <ApplicationId>com.companyname.mauiapp7async</ApplicationId>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
     <SupportedOSPlatformVersion>23.0</SupportedOSPlatformVersion>
