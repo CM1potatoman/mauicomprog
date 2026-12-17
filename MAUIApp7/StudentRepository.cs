@@ -5,25 +5,22 @@ public class StudentRepository
 {
     private readonly string _dbPath;
     public string StatusMessage { get; set; } = "";
-    private SQLiteConnection? conn;
-    private void Init()
+    private SQLiteAsyncConnection? conn;
+    private async Task Init()
     {
         if (conn != null) return;
-        conn = new SQLiteConnection(_dbPath);
-        conn.CreateTable<Student>();
+        conn = new SQLiteAsyncConnection(_dbPath);
+        await conn.CreateTableAsync<Student>();
     }
-    public StudentRepository(string dbPath)
-    {
-        _dbPath = dbPath;
-    }
-    public void AddNewStudent(string? name)
+    public StudentRepository(string dbPath) { _dbPath = dbPath; }
+    public async Task AddNewStudent(string? name)
     {
         try
         {
-            Init();
+            await Init();
             if (string.IsNullOrWhiteSpace(name))
                 throw new Exception("Valid name required");
-            conn!.Insert(new Student { Name = name.Trim() });
+            int result = await conn!.InsertAsync(new Student { Name = name.Trim() });
             StatusMessage = $"Record added (Name: {name.Trim()})";
         }
         catch (Exception ex)
@@ -31,14 +28,13 @@ public class StudentRepository
             StatusMessage = $"Failed to add {name}. Error: {ex.Message}";
         }
     }
-    public List<Student> GetSection()
+    public async Task<List<Student>> GetSection()
     {
         try
         {
-            Init();
-            var section = conn!.Table<Student>().OrderBy(s => s.Id).ToList();
+            await Init();
             StatusMessage = "";
-            return section;
+            return await conn!.Table<Student>().ToListAsync();
         }
         catch (Exception ex)
         {
