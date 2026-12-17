@@ -1,7 +1,7 @@
-name: Build Lab 07 SQLite APK
+name: Build PT 07 Async SQLite APK
 on:
   push:
-    branches: [lab07-sqlite]
+    branches: [lab07-async]
   workflow_dispatch:
 jobs:
   build:
@@ -24,10 +24,10 @@ jobs:
       - name: Stage signed APK
         run: |
           mkdir -p dist
-          find MAUIApp7/bin/Debug/net9.0-android -name '*-Signed.apk' -print -quit | xargs -r -I '{}' cp '{}' dist/MAUIApp7.apk
-          test -s dist/MAUIApp7.apk
+          find MAUIApp7/bin/Debug/net9.0-android -name '*-Signed.apk' -print -quit | xargs -r -I '{}' cp '{}' dist/MAUIApp7-Async.apk
+          test -s dist/MAUIApp7-Async.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: MAUIApp7-Lab07-APK
-          path: dist/MAUIApp7.apk
+          name: MAUIApp7-PT07-APK
+          path: dist/MAUIApp7-Async.apk
           if-no-files-found: error
