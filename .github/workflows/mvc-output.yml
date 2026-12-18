@@ -1,0 +1,31 @@
+name: Capture MVC output
+on:
+  push:
+    branches: [mvc09-output]
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Build and capture real output
+        run: |
+          dotnet build MyMVCMovieApp/MyMVCMovieApp.csproj -c Release
+          dotnet run --project MyMVCMovieApp/MyMVCMovieApp.csproj -c Release --no-build --no-launch-profile --urls http://localhost:5075 > server.log 2>&1 &
+          url='http://localhost:5075/MyMVC/Welcome?name=Cenika&numtimes=4'
+          for i in $(seq 1 60); do
+            if curl -fsS "$url" -o output.html; then break; fi
+            sleep 1
+          done
+          test "$(grep -o 'Hello Cenika' output.html | wc -l)" -eq 4
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --window-size=1100,650 --screenshot="$PWD/MVC_Output.png" "$url"
+          test -s MVC_Output.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MVC-Output
+          path: |
+            MVC_Output.png
+            output.html
+          if-no-files-found: error

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - My MVC Movie</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; color: #333; background: white; }
+        nav { background: #222; color: #ddd; padding: 15px; }
+        nav a { color: #ddd; text-decoration: none; font-size: 18px; }
+        main { max-width: 960px; margin: 25px auto; padding: 0 20px; }
+        h2 { font-size: 30px; font-weight: normal; margin: 0 0 16px; }
+        li { margin: 4px 0; }
+        footer { border-top: 1px solid #ddd; padding-top: 14px; margin-top: 32px; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <nav><a href="/MyMVC/Welcome?name=Cenika&amp;numtimes=4">My MVC Movie</a></nav>
+    <main>
+        @RenderBody()
+        <footer>My ASP.NET Application</footer>
+    </main>
+</body>
+</html>
