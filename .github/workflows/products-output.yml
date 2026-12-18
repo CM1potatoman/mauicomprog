@@ -1,0 +1,52 @@
+name: Build and test Products MVC
+on:
+  push:
+    branches: [products-mvc-pt]
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Initialize database and build
+        run: |
+          python3 ProductsMvc/init_db.py
+          dotnet build ProductsMvc/ProductsMvc.csproj -c Release
+      - name: Run and verify website
+        run: |
+          cd ProductsMvc
+          dotnet run -c Release --no-build --no-launch-profile --urls http://localhost:5075 > server.log 2>&1 &
+          url='http://localhost:5075/Products'
+          for i in $(seq 1 60); do
+            if curl -fsS "$url" -o output.html; then break; fi
+            sleep 1
+          done
+          grep -q 'Odin 2 Pro' output.html
+          grep -q '8999.99' output.html
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --window-size=1150,720 --screenshot="$PWD/Products_Output.png" "$url"
+          python3 - <<'PY'
+          import urllib.request, urllib.parse, http.cookiejar, re, sqlite3
+          base = 'http://localhost:5075'
+          http = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+          def post(action, values):
+              html = http.open(base + '/Products').read().decode()
+              token = re.search(r'name="__RequestVerificationToken"[^>]*value="([^"]+)"', html).group(1)
+              values['__RequestVerificationToken'] = token
+              return http.open(base + '/Products/' + action, urllib.parse.urlencode(values).encode()).read().decode()
+          assert 'MVC Test Item' in post('Save', {'ProductID':99,'ProductName':'MVC Test Item','Brand':'Test','Price':'42.50','editing':'false'})
+          assert 'MVC Updated Item' in post('Save', {'ProductID':99,'ProductName':'MVC Updated Item','Brand':'','Price':'43.50','editing':'true'})
+          assert 'MVC Updated Item' not in post('Delete', {'productID':99})
+          with sqlite3.connect('Data/Products.db') as db:
+              rows=db.execute('SELECT ProductID, Price FROM tblProducts ORDER BY ProductID').fetchall()
+              assert rows == [(1,19500.0),(2,3999.0),(3,2850.0),(5,8999.99)], rows
+          print('MVC form create/update/delete passed; original data preserved.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Products-MVC-Output
+          path: |
+            ProductsMvc/Products_Output.png
+            ProductsMvc/Data/Products.db
+          if-no-files-found: error

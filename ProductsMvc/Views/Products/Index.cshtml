@@ -1,0 +1,73 @@
+@model ProductPage
+@using System.Globalization
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products Database</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; background:#f3f4f5; color:#24292e; font:15px Arial,sans-serif; }
+header { background:#253342; color:white; padding:20px max(24px,calc((100% - 1000px)/2)); font-size:19px; font-weight:bold; }
+main { max-width:1040px; padding:24px 20px; margin:auto; }
+section { background:white; border:1px solid #d5d9df; border-radius:5px; padding:20px; margin-bottom:20px; overflow:auto; }
+h1 { font-size:25px; margin:0 0 20px; }
+h2 { font-size:18px; margin:0 0 17px; }
+.fields { display:grid; grid-template-columns: 1fr 2fr 1.5fr 1fr; gap:12px; }
+label { display:block; font-weight:bold; font-size:13px; }
+input { display:block; width:100%; padding:10px; border:1px solid #aab3be; border-radius:3px; margin-top:7px; font:14px Arial,sans-serif; }
+button, a.btn { border:1px solid #b6bdc6; border-radius:3px; background:white; color:#253342; padding:8px 12px; cursor:pointer; text-decoration:none; font:14px Arial,sans-serif; display:inline-block; }
+button.primary { background:#253342; color:white; margin-top:16px; border-color:#253342; }
+a.cancel { margin-left:8px; }
+table { border-collapse:collapse; width:100%; min-width:650px; text-align:left; }
+th,td { border-bottom:1px solid #d9dce0; padding:13px 9px; }
+th { background:#f0f2f4; font-size:13px; }
+td:last-child { white-space:nowrap; }
+td form { display:inline; }
+.delete { color:#993535; }
+.note { padding:10px; border:1px solid #c8d5c8; background:#f4f9f4; }
+small { color:#555; }
+@@media(max-width:650px) { .fields {grid-template-columns:1fr 1fr;} }
+</style>
+</head>
+<body>
+<header>Products MVC</header>
+<main>
+<h1>Products Database</h1>
+@if (TempData["Message"] != null) { <p class="note">@TempData["Message"]</p> }
+<section>
+<h2>@(Model.Editing ? "Edit Product" : "Add Product")</h2>
+<form asp-action="Save" method="post">
+<input type="hidden" name="editing" value="@Model.Editing.ToString().ToLowerInvariant()">
+<div class="fields">
+<label>ProductID<input name="ProductID" type="number" min="1" required value="@(Model.Editing ? Model.Form.ProductID.ToString() : "")" readonly="@Model.Editing"></label>
+<label>ProductName<input name="ProductName" type="text" maxlength="50" required value="@Model.Form.ProductName"></label>
+<label>Brand<input name="Brand" type="text" maxlength="50" value="@Model.Form.Brand"></label>
+<label>Price<input name="Price" type="number" min="0" step="0.01" required value="@(Model.Editing ? Model.Form.Price.ToString(CultureInfo.InvariantCulture) : "")"></label>
+</div>
+<button class="primary" type="submit">@(Model.Editing ? "Save Changes" : "Add Product")</button>
+@if (Model.Editing) { <a class="btn cancel" asp-action="Index">Cancel</a> }
+</form>
+</section>
+<section>
+<h2>tblProducts</h2>
+<table>
+<thead><tr><th>ProductID</th><th>ProductName</th><th>Brand</th><th>Price</th><th>Actions</th></tr></thead>
+<tbody>
+@foreach(var p in Model.Products)
+{
+<tr>
+<td>@p.ProductID</td><td>@p.ProductName</td><td>@(p.Brand ?? "NULL")</td><td>@p.Price.ToString("0.00", CultureInfo.InvariantCulture)</td>
+<td><a class="btn" asp-action="Index" asp-route-id="@p.ProductID">Edit</a>
+<form asp-action="Delete" method="post"><input type="hidden" name="productID" value="@p.ProductID"><button class="delete" type="submit">Delete</button></form>
+</td>
+</tr>
+}
+</tbody>
+</table>
+</section>
+<small>SQLite database: Products.db</small>
+</main>
+</body>
+</html>
